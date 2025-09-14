@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ved AI - Memory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ved-green': '#0D4F3C',
+                        'ved-emerald': '#10B981',
+                        'ved-gold': '#F59E0B',
+                        'ved-charcoal': '#1F2937',
+                        'ved-dark': '#111827',
+                        'ved-light-green': '#065F46'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .neomorphism {
+            background: linear-gradient(145deg, #1a2332, #0f1419);
+            box-shadow: 
+                8px 8px 16px #0a0d10,
+                -8px -8px 16px #24303e;
+        }
+        
+        .neomorphism-inset {
+            background: linear-gradient(145deg, #0f1419, #1a2332);
+            box-shadow: 
+                inset 6px 6px 12px #0a0d10,
+                inset -6px -6px 12px #24303e;
+        }
+        
+        .memory-card {
+            transition: all 0.3s ease;
+        }
+        
+        .memory-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, rgba(16, 185, 129, 0.3) 0%, rgba(245, 158, 11, 0.3) 100%);
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-ved-dark text-white font-sans overflow-hidden" style="width: 393px; height: 852px;">
+    <!-- iOS Status Bar -->
+    <div class="flex justify-between items-center px-6 pt-3 pb-2 text-xs font-medium">
+        <div class="flex items-center space-x-1">
+            <span>9:41</span>
+        </div>
+        <div class="flex items-center space-x-1">
+            <i class="fas fa-signal text-ved-emerald"></i>
+            <i class="fas fa-wifi text-ved-emerald"></i>
+            <div class="w-6 h-3 border border-ved-emerald rounded-sm">
+                <div class="w-4 h-2 bg-ved-emerald rounded-sm m-0.5"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="px-6 py-4 border-b border-ved-charcoal">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <h1 class="text-xl font-bold text-ved-emerald">Memory</h1>
+                <p class="text-xs text-gray-400">Your conversation history & insights</p>
+            </div>
+            <button class="w-10 h-10 bg-ved-charcoal neomorphism rounded-xl flex items-center justify-center">
+                <i class="fas fa-search text-ved-gold"></i>
+            </button>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="bg-ved-charcoal neomorphism-inset rounded-xl p-3">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-search text-gray-400 text-sm"></i>
+                <input 
+                    type="text" 
+                    placeholder="Search conversations, topics..." 
+                    class="flex-1 bg-transparent text-white placeholder-gray-400 outline-none text-sm"
+                >
+                <button class="w-6 h-6 bg-ved-emerald rounded-lg flex items-center justify-center">
+                    <i class="fas fa-filter text-ved-dark text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filter Tabs -->
+    <div class="px-6 py-3">
+        <div class="flex space-x-2">
+            <button class="px-3 py-2 bg-ved-green neomorphism rounded-lg text-ved-emerald text-xs font-medium">
+                All
+            </button>
+            <button class="px-3 py-2 bg-ved-charcoal neomorphism-inset rounded-lg text-gray-400 text-xs">
+                Today
+            </button>
+            <button class="px-3 py-2 bg-ved-charcoal neomorphism-inset rounded-lg text-gray-400 text-xs">
+                This Week
+            </button>
+            <button class="px-3 py-2 bg-ved-charcoal neomorphism-inset rounded-lg text-gray-400 text-xs">
+                Favorites
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-6 flex-1 pb-24 overflow-y-auto">
+        <!-- Memory Stats -->
+        <div class="mb-4 fade-in-up">
+            <div class="bg-gradient-to-br from-ved-green to-ved-charcoal neomorphism rounded-xl p-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-sm font-semibold text-ved-emerald mb-1">Memory Insights</h3>
+                        <p class="text-xs text-gray-300">1,247 conversations • 89 topics learned</p>
+                    </div>
+                    <div class="w-12 h-12 bg-ved-emerald bg-opacity-20 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-brain text-ved-emerald"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Memory Timeline -->
+        <div class="space-y-4">
+            <!-- Today Section -->
+            <div class="fade-in-up">
+                <h3 class="text-xs font-semibold text-gray-400 mb-3 flex items-center">
+                    <div class="w-2 h-2 bg-ved-emerald rounded-full mr-2"></div>
+                    Today
+                </h3>
+                
+                <div class="memory-card bg-ved-charcoal neomorphism rounded-xl p-4 mb-3">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-ved-emerald to-ved-green rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-comment text-ved-gold text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-sm font-medium text-white">Productivity Discussion</h4>
+                                <span class="text-xs text-gray-400">2:30 PM</span>
+                            </div>
+                            <p class="text-xs text-gray-300 mb-2 leading-relaxed">
+                                Discussed <span class="highlight">time management strategies</span> and automation workflows for daily tasks...
+                            </p>
+                            <div class="flex items-center space-x-2">
+                                <div class="px-2 py-1 bg-ved-green bg-opacity-30 rounded text-xs text-ved-emerald">Productivity</div>
+                                <div class="px-2 py-1 bg-ved-gold bg-opacity-20 rounded text-xs text-ved-gold">Important</div>
+                                <button class="ml-auto w-6 h-6 bg-ved-charcoal neomorphism-inset rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-star text-gray-400 text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="memory-card bg-ved-charcoal neomorphism rounded-xl p-4">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-ved-gold to-ved-emerald rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-lightbulb text-ved-dark text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-sm font-medium text-white">Creative Brainstorming</h4>
+                                <span class="text-xs text-gray-400">11:15 AM</span>
+                            </div>
+                            <p class="text-xs text-gray-300 mb-2 leading-relaxed">
+                                Generated ideas for <span class="highlight">mobile app features</span> and user experience improvements...
+                            </p>
+                            <div class="flex items-center space-x-2">
+                                <div class="px-2 py-1 bg-ved-emerald bg-opacity-30 rounded text-xs text-ved-emerald">Creative</div>
+                                <div class="px-2 py-1 bg-ved-charcoal bg-opacity-50 rounded text-xs text-gray-400">Ideas</div>
+                                <button class="ml-auto w-6 h-6 bg-ved-gold bg-opacity-20 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-star text-ved-gold text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yesterday Section -->
+            <div class="fade-in-up" style="animation-delay: 0.2s;">
+                <h3 class="text-xs font-semibold text-gray-400 mb-3 flex items-center">
+                    <div class="w-2 h-2 bg-gray-500 rounded-full mr-2"></div>
+                    Yesterday
+                </h3>
+                
+                <div class="memory-card bg-ved-charcoal neomorphism rounded-xl p-4">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-ved-green to-ved-charcoal rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-code text-ved-gold text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-sm font-medium text-white">Technical Discussion</h4>
+                                <span class="text-xs text-gray-400">3:20 PM</span>
+                            </div>
+                            <p class="text-xs text-gray-300 mb-2 leading-relaxed">
+                                Explored <span class="highlight">API integration patterns</span> and best practices for mobile development...
+                            </p>
+                            <div class="flex items-center space-x-2">
+                                <div class="px-2 py-1 bg-ved-green bg-opacity-30 rounded text-xs text-ved-emerald">Technical</div>
+                                <div class="px-2 py-1 bg-ved-charcoal bg-opacity-50 rounded text-xs text-gray-400">Development</div>
+                                <button class="ml-auto w-6 h-6 bg-ved-charcoal neomorphism-inset rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-star text-gray-400 text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- This Week Section -->
+            <div class="fade-in-up" style="animation-delay: 0.4s;">
+                <h3 class="text-xs font-semibold text-gray-400 mb-3 flex items-center">
+                    <div class="w-2 h-2 bg-gray-600 rounded-full mr-2"></div>
+                    This Week
+                </h3>
+                
+                <div class="memory-card bg-ved-charcoal neomorphism rounded-xl p-4">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-ved-emerald to-ved-green rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-users text-ved-gold text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-sm font-medium text-white">Team Planning Session</h4>
+                                <span class="text-xs text-gray-400">Monday</span>
+                            </div>
+                            <p class="text-xs text-gray-300 mb-2 leading-relaxed">
+                                Planned <span class="highlight">sprint goals</span> and discussed project milestones with the team...
+                            </p>
+                            <div class="flex items-center space-x-2">
+                                <div class="px-2 py-1 bg-ved-emerald bg-opacity-30 rounded text-xs text-ved-emerald">Planning</div>
+                                <div class="px-2 py-1 bg-ved-gold bg-opacity-20 rounded text-xs text-ved-gold">Starred</div>
+                                <button class="ml-auto w-6 h-6 bg-ved-gold bg-opacity-20 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-star text-ved-gold text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="absolute bottom-0 left-0 right-0 bg-ved-charcoal neomorphism-inset">
+        <div class="flex items-center justify-around py-3">
+            <button class="flex flex-col items-center space-y-1 px-4 py-2">
+                <div class="w-6 h-6 bg-ved-charcoal neomorphism rounded-lg flex items-center justify-center">
+                    <i class="fas fa-home text-gray-400 text-xs"></i>
+                </div>
+                <span class="text-xs text-gray-400">Home</span>
+            </button>
+            
+            <button class="flex flex-col items-center space-y-1 px-4 py-2">
+                <div class="w-6 h-6 bg-ved-charcoal neomorphism rounded-lg flex items-center justify-center">
+                    <i class="fas fa-tasks text-gray-400 text-xs"></i>
+                </div>
+                <span class="text-xs text-gray-400">Tasks</span>
+            </button>
+            
+            <button class="flex flex-col items-center space-y-1 px-4 py-2">
+                <div class="w-6 h-6 bg-ved-emerald rounded-lg flex items-center justify-center">
+                    <i class="fas fa-brain text-ved-dark text-xs"></i>
+                </div>
+                <span class="text-xs text-ved-emerald font-medium">Memory</span>
+            </button>
+            
+            <button class="flex flex-col items-center space-y-1 px-4 py-2">
+                <div class="w-6 h-6 bg-ved-charcoal neomorphism rounded-lg flex items-center justify-center">
+                    <i class="fas fa-chart-line text-gray-400 text-xs"></i>
+                </div>
+                <span class="text-xs text-gray-400">Analysis</span>
+            </button>
+            
+            <button class="flex flex-col items-center space-y-1 px-4 py-2">
+                <div class="w-6 h-6 bg-ved-charcoal neomorphism rounded-lg flex items-center justify-center">
+                    <i class="fas fa-cog text-gray-400 text-xs"></i>
+                </div>
+                <span class="text-xs text-gray-400">Settings</span>
+            </button>
+        </div>
+    </nav>
+</body>
+</html>

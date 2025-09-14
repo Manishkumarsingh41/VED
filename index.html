@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ved AI Assistant - Prototype Showcase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ved-green': '#0D4F3C',
+                        'ved-emerald': '#10B981',
+                        'ved-gold': '#F59E0B',
+                        'ved-charcoal': '#1F2937',
+                        'ved-dark': '#111827',
+                        'ved-light-green': '#065F46'
+                    },
+                    fontFamily: {
+                        'sf': ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .neomorphism {
+            background: linear-gradient(145deg, #1a2332, #0f1419);
+            box-shadow: 
+                20px 20px 40px #0a0d10,
+                -20px -20px 40px #24303e;
+        }
+        
+        .neomorphism-inset {
+            background: linear-gradient(145deg, #0f1419, #1a2332);
+            box-shadow: 
+                inset 15px 15px 30px #0a0d10,
+                inset -15px -15px 30px #24303e;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .screen-container {
+            width: 393px;
+            height: 852px;
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .screen-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 40px;
+            border: 2px solid #374151;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        iframe {
+            border: none;
+            border-radius: 38px;
+        }
+    </style>
+</head>
+<body class="bg-ved-dark font-sf text-white min-h-screen">
+    <!-- Header -->
+    <header class="bg-ved-charcoal neomorphism p-6 mb-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-ved-emerald to-ved-green rounded-xl neomorphism flex items-center justify-center">
+                        <i class="fas fa-brain text-ved-gold text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold bg-gradient-to-r from-ved-emerald to-ved-gold bg-clip-text text-transparent">
+                            Ved AI Assistant
+                        </h1>
+                        <p class="text-gray-400 text-sm">High-Fidelity Prototype Showcase</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="px-4 py-2 bg-ved-green neomorphism rounded-lg">
+                        <span class="text-ved-emerald text-sm font-medium">Premium Design</span>
+                    </div>
+                    <div class="px-4 py-2 bg-ved-charcoal neomorphism-inset rounded-lg">
+                        <span class="text-ved-gold text-sm">iPhone 15 Pro</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 pb-12">
+        <!-- Screen Navigation -->
+        <div class="mb-8">
+            <div class="flex flex-wrap justify-center gap-4 mb-6">
+                <button onclick="showScreen('dashboard')" id="btn-dashboard" class="screen-btn active px-6 py-3 bg-ved-green neomorphism rounded-xl text-ved-emerald font-medium transition-all duration-300 hover:bg-ved-light-green">
+                    <i class="fas fa-home mr-2"></i>Dashboard
+                </button>
+                <button onclick="showScreen('tasks')" id="btn-tasks" class="screen-btn px-6 py-3 bg-ved-charcoal neomorphism rounded-xl text-gray-300 font-medium transition-all duration-300 hover:text-ved-emerald">
+                    <i class="fas fa-tasks mr-2"></i>Tasks
+                </button>
+                <button onclick="showScreen('memory')" id="btn-memory" class="screen-btn px-6 py-3 bg-ved-charcoal neomorphism rounded-xl text-gray-300 font-medium transition-all duration-300 hover:text-ved-emerald">
+                    <i class="fas fa-brain mr-2"></i>Memory
+                </button>
+                <button onclick="showScreen('analysis')" id="btn-analysis" class="screen-btn px-6 py-3 bg-ved-charcoal neomorphism rounded-xl text-gray-300 font-medium transition-all duration-300 hover:text-ved-emerald">
+                    <i class="fas fa-chart-line mr-2"></i>Analysis
+                </button>
+                <button onclick="showScreen('settings')" id="btn-settings" class="screen-btn px-6 py-3 bg-ved-charcoal neomorphism rounded-xl text-gray-300 font-medium transition-all duration-300 hover:text-ved-emerald">
+                    <i class="fas fa-cog mr-2"></i>Settings
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen Display Area -->
+        <div class="flex justify-center">
+            <div class="screen-container neomorphism animate-fade-in">
+                <iframe id="screen-frame" src="dashboard.html" width="393" height="852" class="w-full h-full"></iframe>
+            </div>
+        </div>
+
+        <!-- Screen Info -->
+        <div class="mt-8 text-center">
+            <div class="inline-block bg-ved-charcoal neomorphism-inset rounded-xl p-6">
+                <h3 class="text-xl font-semibold text-ved-emerald mb-2" id="screen-title">Dashboard Screen</h3>
+                <p class="text-gray-400 max-w-md" id="screen-description">
+                    Main entry point featuring central input field, recent tasks view, and online/offline status indicator.
+                </p>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-ved-charcoal neomorphism rounded-xl p-6 text-center">
+                <div class="w-12 h-12 bg-gradient-to-br from-ved-emerald to-ved-green rounded-lg mx-auto mb-4 flex items-center justify-center">
+                    <i class="fas fa-palette text-ved-gold"></i>
+                </div>
+                <h4 class="text-lg font-semibold text-ved-emerald mb-2">Premium Design</h4>
+                <p class="text-gray-400 text-sm">Sophisticated dark theme with neomorphism elements and premium color palette</p>
+            </div>
+            
+            <div class="bg-ved-charcoal neomorphism rounded-xl p-6 text-center">
+                <div class="w-12 h-12 bg-gradient-to-br from-ved-emerald to-ved-green rounded-lg mx-auto mb-4 flex items-center justify-center">
+                    <i class="fas fa-mobile-alt text-ved-gold"></i>
+                </div>
+                <h4 class="text-lg font-semibold text-ved-emerald mb-2">Mobile-First</h4>
+                <p class="text-gray-400 text-sm">iPhone 15 Pro dimensions with responsive design and iOS guidelines</p>
+            </div>
+            
+            <div class="bg-ved-charcoal neomorphism rounded-xl p-6 text-center">
+                <div class="w-12 h-12 bg-gradient-to-br from-ved-emerald to-ved-green rounded-lg mx-auto mb-4 flex items-center justify-center">
+                    <i class="fas fa-robot text-ved-gold"></i>
+                </div>
+                <h4 class="text-lg font-semibold text-ved-emerald mb-2">AI-Powered</h4>
+                <p class="text-gray-400 text-sm">Advanced AI features with offline automation and intelligent assistance</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const screenData = {
+            dashboard: {
+                title: 'Dashboard Screen',
+                description: 'Main entry point featuring central input field, recent tasks view, and online/offline status indicator.'
+            },
+            tasks: {
+                title: 'Tasks & Automation',
+                description: 'Task list and management view with habit-based automation settings and intelligent scheduling.'
+            },
+            memory: {
+                title: 'Memory Screen',
+                description: 'View, search, and manage Ved AI\'s persistent memory and past conversation history.'
+            },
+            analysis: {
+                title: 'Analysis Screen',
+                description: 'Dedicated screen for text input and comprehensive sentiment analysis results.'
+            },
+            settings: {
+                title: 'Settings Screen',
+                description: 'Configure voice assistant, camera input, real-time syncing, and manage third-party API keys.'
+            }
+        };
+
+        function showScreen(screenName) {
+            // Update iframe source
+            document.getElementById('screen-frame').src = screenName + '.html';
+            
+            // Update screen info
+            document.getElementById('screen-title').textContent = screenData[screenName].title;
+            document.getElementById('screen-description').textContent = screenData[screenName].description;
+            
+            // Update button states
+            document.querySelectorAll('.screen-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-ved-green', 'text-ved-emerald');
+                btn.classList.add('bg-ved-charcoal', 'text-gray-300');
+            });
+            
+            const activeBtn = document.getElementById('btn-' + screenName);
+            activeBtn.classList.remove('bg-ved-charcoal', 'text-gray-300');
+            activeBtn.classList.add('active', 'bg-ved-green', 'text-ved-emerald');
+            
+            // Add fade animation
+            const container = document.querySelector('.screen-container');
+            container.classList.remove('animate-fade-in');
+            setTimeout(() => container.classList.add('animate-fade-in'), 10);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showScreen('dashboard');
+        });
+    </script>
+</body>
+</html>

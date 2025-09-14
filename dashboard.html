@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ved AI - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ved-green': '#0D4F3C',
+                        'ved-emerald': '#10B981',
+                        'ved-gold': '#F59E0B',
+                        'ved-charcoal': '#1F2937',
+                        'ved-dark': '#111827',
+                        'ved-light-green': '#065F46'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .neomorphism {
+            background: linear-gradient(145deg, #1a2332, #0f1419);
+            box-shadow: 
+                8px 8px 16px #0a0d10,
+                -8px -8px 16px #24303e;
+        }
+        
+        .neomorphism-inset {
+            background: linear-gradient(145deg, #0f1419, #1a2332);
+            box-shadow: 
+                inset 6px 6px 12px #0a0d10,
+                inset -6px -6px 12px #24303e;
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.6); }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .gradient-border {
+            background: linear-gradient(145deg, #10B981, #F59E0B);
+            padding: 2px;
+            border-radius: 20px;
+        }
+        
+        .gradient-border-inner {
+            background: #1F2937;
+            border-radius: 18px;
+        }
+    </style>
+</head>
+<body class="bg-ved-dark text-white font-sans overflow-hidden" style="width: 393px; height: 852px;">
+    <!-- iOS Status Bar -->
+    <div class="flex justify-between items-center px-6 pt-3 pb-2 text-xs font-medium">
+        <div class="flex items-center space-x-1">
+            <span>9:41</span>
+        </div>
+        <div class="flex items-center space-x-1">
+            <i class="fas fa-signal text-ved-emerald"></i>
+            <i class="fas fa-wifi text-ved-emerald"></i>
+            <div class="w-6 h-3 border border-ved-emerald rounded-sm">
+                <div class="w-4 h-2 bg-ved-emerald rounded-sm m-0.5"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="px-6 py-4">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-ved-emerald to-ved-green rounded-xl neomorphism flex items-center justify-center">
+                    <i class="fas fa-brain text-ved-gold"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-ved-emerald">Ved AI</h1>
+                    <p class="text-xs text-gray-400">Your Intelligent Assistant</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-2 px-3 py-1 bg-ved-green neomorphism-inset rounded-full">
+                    <div class="w-2 h-2 bg-ved-emerald rounded-full pulse-glow"></div>
+                    <span class="text-xs text-ved-emerald font-medium">Online</span>
+                </div>
+                <button class="w-8 h-8 bg-ved-charcoal neomorphism rounded-lg flex items-center justify-center">
+                    <i class="fas fa-bell text-ved-gold text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-6 flex-1 pb-24">
+        <!-- Central Input Field -->
+        <div class="mb-6 slide-up">
+            <div class="gradient-border">
+                <div class="gradient-border-inner p-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-ved-emerald to-ved-green rounded-lg flex items-center justify-center">
+                            <i class="fas fa-microphone text-ved-gold text-sm"></i>
+                        </div>
+                        <input 
+                            type="text" 
+                            placeholder="Ask Ved AI anything..." 
+                            class="flex-1 bg-transparent text-white placeholder-gray-400 outline-none text-sm"
+                        >
+                        <button class="w-8 h-8 bg-ved-emerald neomorphism rounded-lg flex items-center justify-center">
+                            <i class="fas fa-paper-plane text-ved-dark text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="mb-6 slide-up" style="animation-delay: 0.2s;">
+            <h2 class="text-sm font-semibold text-gray-300 mb-3">Quick Actions</h2>
+            <div class="grid grid-cols-2 gap-3">
+                <button class="bg-ved-charcoal neomorphism rounded-xl p-4 text-left hover:bg-ved-light-green transition-colors">
+                    <div class="w-8 h-8 bg-gradient-to-br from-ved-emerald to-ved-green rounded-lg mb-2 flex items-center justify-center">
+                        <i class="fas fa-robot text-ved-gold text-sm"></i>
+                    </div>
+                    <h3 class="text-sm font-medium text-ved-emerald">Auto Task</h3>
+                    <p class="text-xs text-gray-400">Create automation</p>
+                </button>
+                <button class="bg-ved-charcoal neomorphism rounded-xl p-4 text-left hover:bg-ved-light-green transition-colors">
+                    <div class="w-8 h-8 bg-gradient-to-br from-ved-emerald to-ved-green rounded-lg mb-2 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-ved-gold text-sm"></i>
+                    </div>
+                    <h3 class="text-sm font-medium text-ved-emerald">Analyze</h3>
+                    <p class="text-xs text-gray-400">Sentiment analysis</p>
+                </button>
+            </div>
+        </div>
+
+        <!-- Recent Tasks -->
+        <div class="mb-6 slide-up" style="animation-delay: 0.4s;">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-semibold text-gray-300">Recent Tasks</h2>
+                <button class="text-xs text-ved-emerald">View All</button>
+            </div>
+            <div class="space-y-3">
+                <div class="bg-ved-charcoal neomorphism-inset rounded-xl p-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-ved-emerald to-ved-green rounded-lg flex items-center justify-center">
+                            <i class="fas fa-check text-ved-gold text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-medium text-white">Email Summary</h3>
+                            <p class="text-xs text-gray-400">Completed 2 minutes ago</p>
+                        </div>
+                        <div class="w-2 h-2 bg-ved-emerald rounded-full"></div>
+                    </div>
+                </div>
+                
+                <div class="bg-ved-charcoal neomorphism-inset rounded-xl p-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-ved-gold to-ved-emerald rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clock text-ved-dark text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-medium text-white">Schedule Meeting</h3>
+                            <p class="text-xs text-gray-400">In progress...</p>
+                        </div>
+                        <div class="w-2 h-2 bg-ved-gold rounded-full pulse-glow"></div>
+                    </div>
+                </div>
+                
+                <div class="bg-ved-charcoal neomorphism-inset rounded-xl p-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-ved-emerald to-ved-green rounded-lg flex items-center justify-center">
+                            <i class="fas fa-brain text-ved-gold text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-medium text-white">Memory Sync</h3>
+                            <p class="text-xs text-gray-400">Synced 5 minutes ago</p>
+                        </div>
+                        <div class="w-2 h-2 bg-ved-emerald rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Insights -->
+        <div class="slide-up" style="animation-delay: 0.6s;">
+            <h2 class="text-sm font-semibold text-gray-300 mb-3">AI Insights</h2>
+            <div class="bg-gradient-to-br from-ved-green to-ved-charcoal neomorphism rounded-xl p-4">
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-ved-emerald rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-lightbulb text-ved-dark text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-medium text-ved-emerald mb-1">Productivity Tip</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            Based on your patterns, consider scheduling focused work blocks between 9-11 AM for optimal productivity.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="absolute bottom-0 left-0 right-0 bg-ved-charcoal neomorphism-inset">
+        <div class="flex items-center justify-around py-3">
+            <button class="flex flex-col items-center space-y-1 px-4 py-2">
+                <div class="w-6 h-6 bg-ved-emerald rounded-lg flex items-center justify-center">
+                    <i class="fas fa-home text-ved-dark text-xs"></i>
+                </div>
+                <span class="text-xs text-ved-emerald font-medium">Home</span>
+            </button>
+            
+            <button class="flex flex-col items-center space-y-1 px-4 py-2">
+                <div class="w-6 h-6 bg-ved-charcoal neomorphism rounded-lg flex items-center justify-center">
+                    <i class="fas fa-tasks text-gray-400 text-xs"></i>
+                </div>
+                <span class="text-xs text-gray-400">Tasks</span>
+            </button>
+            
+            <button class="flex flex-col items-center space-y-1 px-4 py-2">
+                <div class="w-6 h-6 bg-ved-charcoal neomorphism rounded-lg flex items-center justify-center">
+                    <i class="fas fa-brain text-gray-400 text-xs"></i>
+                </div>
+                <span class="text-xs text-gray-400">Memory</span>
+            </button>
+            
+            <button class="flex flex-col items-center space-y-1 px-4 py-2">
+                <div class="w-6 h-6 bg-ved-charcoal neomorphism rounded-lg flex items-center justify-center">
+                    <i class="fas fa-chart-line text-gray-400 text-xs"></i>
+                </div>
+                <span class="text-xs text-gray-400">Analysis</span>
+            </button>
+            
+            <button class="flex flex-col items-center space-y-1 px-4 py-2">
+                <div class="w-6 h-6 bg-ved-charcoal neomorphism rounded-lg flex items-center justify-center">
+                    <i class="fas fa-cog text-gray-400 text-xs"></i>
+                </div>
+                <span class="text-xs text-gray-400">Settings</span>
+            </button>
+        </div>
+    </nav>
+</body>
+</html>
